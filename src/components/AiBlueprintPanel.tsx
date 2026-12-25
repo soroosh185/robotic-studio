@@ -363,7 +363,7 @@ export function AiBlueprintPanel({ onApplyBlueprint, onClose }: AiBlueprintPanel
               onChange={(e) => setJsonInput(e.target.value)}
               placeholder={`{\n  "name": "ربات کاوشگر",\n  "parts": [\n    { "name": "شاسی", "type": "chassis_plate", "position": [0, 0.45, 0], "material": "anodized_dark" }\n  ]\n}`}
               aria-label="محل قرار دادن کد JSON ربات"
-              className="font-mono-tech cad-scroll min-h-[240px] flex-1 rounded-xl border border-white/[0.09] bg-[#090c11] p-3.5 text-left text-xs leading-relaxed text-emerald-300 placeholder:text-slate-600 focus:border-[#f97316] focus:outline-none"
+              className="font-mono-tech cad-scroll min-h-[180px] flex-1 rounded-xl border border-white/[0.09] bg-[#090c11] p-3.5 text-left text-xs leading-relaxed text-emerald-300 placeholder:text-slate-600 focus:border-[#f97316] focus:outline-none lg:min-h-[210px]"
             />
 
             {/* Validation Feedback */}

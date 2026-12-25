@@ -121,7 +121,7 @@ export function PartsCatalogDrawer({
 
       <aside
         aria-label="کتابخانه قطعات و ساختار بدنه"
-        className="animate-sheet-up lg:animate-drawer-right studio-glass pb-safe fixed right-0 bottom-0 left-0 z-40 flex max-h-[82dvh] w-full flex-col overflow-hidden rounded-t-3xl shadow-2xl lg:top-[4.5rem] lg:right-5 lg:bottom-24 lg:left-auto lg:z-20 lg:max-h-none lg:w-[368px] lg:rounded-2xl"
+        className="animate-sheet-up lg:animate-drawer-right studio-glass pb-safe fixed right-0 bottom-0 left-0 z-40 flex max-h-[82dvh] w-full flex-col overflow-hidden rounded-t-3xl shadow-2xl lg:top-[4.5rem] lg:right-5 lg:bottom-24 lg:left-auto lg:z-20 lg:max-h-none lg:w-[320px] lg:rounded-2xl xl:w-[360px]"
       >
         {/* Mobile grab handle */}
         <div className="flex justify-center pt-2.5 pb-1 lg:hidden" aria-hidden="true">
@@ -240,8 +240,8 @@ export function PartsCatalogDrawer({
                   >
                     <span className="truncate">{tab.label}</span>
                     <span
-                      className={`text-[9px] leading-none ${
-                        categoryFilter === tab.id ? 'text-white/85' : 'text-slate-500'
+                      className={`text-[9.5px] leading-none ${
+                        categoryFilter === tab.id ? 'text-white/90' : 'text-slate-300/80'
                       }`}
                     >
                       {formatNumber(categoryCounts[tab.id] || 0)}
@@ -282,7 +282,7 @@ export function PartsCatalogDrawer({
               )}
 
               {/* Results count */}
-              <div className="flex items-center justify-between text-[10px] text-slate-500">
+              <div className="flex items-center justify-between text-[10.5px] text-slate-400">
                 <span>
                   نمایش {formatNumber(filteredCatalog.length)} از {formatNumber(PART_CATALOG.length)} قطعه
                 </span>
@@ -325,7 +325,7 @@ export function PartsCatalogDrawer({
                             </>
                           )}
                         </div>
-                        <div className="mt-1 flex items-center gap-1.5 text-[10.5px] text-slate-500 tabular-nums">
+                        <div className="mt-1 flex items-center gap-1.5 text-[10.5px] text-slate-400 tabular-nums">
                           <span dir="ltr" className="font-mono-tech shrink-0 text-slate-300">
                             {dim.width}×{dim.depth}×{dim.height} mm
                           </span>
@@ -333,7 +333,7 @@ export function PartsCatalogDrawer({
                           <span className="shrink-0">{formatNumber(item.defaultMassG)} گرم</span>
                         </div>
                         {item.specs && (
-                          <div className="mt-0.5 truncate text-[10px] text-slate-500">
+                          <div className="mt-0.5 truncate text-[10px] text-slate-400/90">
                             {item.specs}
                           </div>
                         )}

@@ -126,6 +126,12 @@ const _assemblyCenter = new THREE.Vector3();
 const _partOffset = new THREE.Vector3();
 const _box = new THREE.Box3();
 const _size = new THREE.Vector3();
+const _dragPlane = new THREE.Plane();
+const _dragPlaneNormal = new THREE.Vector3();
+const _dragHit = new THREE.Vector3();
+const _dragOffset = new THREE.Vector3();
+const _dragStartPos = new THREE.Vector3();
+const _upAxis = new THREE.Vector3(0, 1, 0);
 
 export const RobotViewport = forwardRef<RobotViewportHandle, RobotViewportProps>(
   function RobotViewport(
@@ -156,6 +162,7 @@ export const RobotViewport = forwardRef<RobotViewportHandle, RobotViewportProps>
     const selectedIdRef = useRef(selectedPartId);
     const explodedRef = useRef(explodedAmount);
     const transformModeRef = useRef(transformMode);
+    const snapEnabledRef = useRef(snapEnabled);
 
     onSelectPartRef.current = onSelectPart;
     onTransformPartRef.current = onTransformPart;
@@ -163,6 +170,7 @@ export const RobotViewport = forwardRef<RobotViewportHandle, RobotViewportProps>
     selectedIdRef.current = selectedPartId;
     explodedRef.current = explodedAmount;
     transformModeRef.current = transformMode;
+    snapEnabledRef.current = snapEnabled;
 
     // Scene handles stored in ref for imperative updates
     const sceneCtxRef = useRef<{
@@ -182,6 +190,7 @@ export const RobotViewport = forwardRef<RobotViewportHandle, RobotViewportProps>
       isSoftwareGl: boolean;
       requestRender: () => void;
       animateToCamera: (pos: THREE.Vector3, target: THREE.Vector3) => void;
+      cancelDirectDrag: (restorePos: boolean) => void;
     } | null>(null);
 
     const applyExplodedOffsets = () => {
@@ -409,6 +418,7 @@ export const RobotViewport = forwardRef<RobotViewportHandle, RobotViewportProps>
       renderer.domElement.style.display = 'block';
       renderer.domElement.style.width = '100%';
       renderer.domElement.style.height = '100%';
+      renderer.domElement.style.touchAction = 'none';
       renderer.domElement.setAttribute('aria-label', 'نمای سه‌بعدی تعاملی طراحی ربات');
       renderer.domElement.dataset.testid = 'robot-3d-canvas';
 
@@ -545,9 +555,12 @@ export const RobotViewport = forwardRef<RobotViewportHandle, RobotViewportProps>
       cogGroup.add(cogOuter, cogCore, plumbLine);
       scene.add(cogGroup);
 
-      // Transform gizmo (slightly larger handles for easier grabbing on mouse & touch)
+      // Transform gizmo (larger handles on mobile/touch for easier thumb grabbing)
+      const isTouchPreferred = () =>
+        window.innerWidth < 768 ||
+        (typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches);
       const transformControls = new TransformControls(camera, renderer.domElement);
-      transformControls.setSize(0.9);
+      transformControls.setSize(isTouchPreferred() ? 0.92 : 0.85);
       transformControls.setTranslationSnap(0.1);
       transformControls.setRotationSnap(THREE.MathUtils.degToRad(15));
       transformControls.setScaleSnap(0.05);
@@ -652,6 +665,28 @@ export const RobotViewport = forwardRef<RobotViewportHandle, RobotViewportProps>
       });
       controls.addEventListener('change', requestRender);
 
+      const commitObjectTransform = (obj: THREE.Object3D) => {
+        const partId = obj.userData.partId as string | undefined;
+        if (!partId) return;
+        onTransformPartRef.current(partId, {
+          position: [
+            Number(obj.position.x.toFixed(3)),
+            Number(Math.max(0, obj.position.y).toFixed(3)),
+            Number(obj.position.z.toFixed(3)),
+          ],
+          rotation: [
+            Number(THREE.MathUtils.radToDeg(obj.rotation.x).toFixed(1)),
+            Number(THREE.MathUtils.radToDeg(obj.rotation.y).toFixed(1)),
+            Number(THREE.MathUtils.radToDeg(obj.rotation.z).toFixed(1)),
+          ],
+          scale: [
+            Number(Math.max(0.1, obj.scale.x).toFixed(3)),
+            Number(Math.max(0.1, obj.scale.y).toFixed(3)),
+            Number(Math.max(0.1, obj.scale.z).toFixed(3)),
+          ],
+        });
+      };
+
       // Track gizmo drag lifecycle so releasing an arrow never triggers accidental deselection
       let gizmoDragging = false;
       let gizmoJustEndedAt = 0;
@@ -661,27 +696,7 @@ export const RobotViewport = forwardRef<RobotViewportHandle, RobotViewportProps>
         if (!dragging) gizmoJustEndedAt = performance.now();
         controls.enabled = !dragging;
         if (!dragging && transformControls.object) {
-          const obj = transformControls.object;
-          const partId = obj.userData.partId as string | undefined;
-          if (partId) {
-            onTransformPartRef.current(partId, {
-              position: [
-                Number(obj.position.x.toFixed(3)),
-                Number(Math.max(0, obj.position.y).toFixed(3)),
-                Number(obj.position.z.toFixed(3)),
-              ],
-              rotation: [
-                Number(THREE.MathUtils.radToDeg(obj.rotation.x).toFixed(1)),
-                Number(THREE.MathUtils.radToDeg(obj.rotation.y).toFixed(1)),
-                Number(THREE.MathUtils.radToDeg(obj.rotation.z).toFixed(1)),
-              ],
-              scale: [
-                Number(Math.max(0.1, obj.scale.x).toFixed(3)),
-                Number(Math.max(0.1, obj.scale.y).toFixed(3)),
-                Number(Math.max(0.1, obj.scale.z).toFixed(3)),
-              ],
-            });
-          }
+          commitObjectTransform(transformControls.object);
         }
         requestRender();
       });
@@ -693,20 +708,17 @@ export const RobotViewport = forwardRef<RobotViewportHandle, RobotViewportProps>
         requestRender();
       });
 
-      // Click-to-select raycasting (ignores drags and gizmo releases)
-      let downX = 0;
-      let downY = 0;
-      const onPointerDown = (e: PointerEvent) => {
-        downX = e.clientX;
-        downY = e.clientY;
-      };
-      const onPointerUp = (e: PointerEvent) => {
-        if (gizmoDragging || performance.now() - gizmoJustEndedAt < 120) return;
-        if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
+      // Shared visibility-aware raycast lookup for picking & direct dragging
+      const setPointerNdc = (clientX: number, clientY: number) => {
         const rect = renderer.domElement.getBoundingClientRect();
-        if (rect.width === 0 || rect.height === 0) return;
-        _pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-        _pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        if (rect.width === 0 || rect.height === 0) return false;
+        _pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+        _pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+        return true;
+      };
+
+      const raycastPartAt = (clientX: number, clientY: number): string | null => {
+        if (!setPointerNdc(clientX, clientY)) return null;
         _raycaster.setFromCamera(_pointer, camera);
         const hits = _raycaster.intersectObjects(robotGroup.children, true);
         for (const hit of hits) {
@@ -727,15 +739,236 @@ export const RobotViewport = forwardRef<RobotViewportHandle, RobotViewportProps>
             node = node.parent;
           }
           if (node?.userData.partId) {
-            onSelectPartRef.current(String(node.userData.partId));
-            return;
+            return String(node.userData.partId);
           }
         }
-        onSelectPartRef.current(null);
+        return null;
+      };
+
+      // Direct surface-plane drag state (strictly select-first for BOTH mouse and touch)
+      let downX = 0;
+      let downY = 0;
+      let downOnCanvas = false;
+      let downPointerId: number | null = null;
+      let downIsPrimary = false;
+      let hadMultiTouch = false;
+      let directDragPartId: string | null = null;
+      let directDragPointerId: number | null = null;
+      let directDragMoved = false;
+      let directDragVertical = false;
+      const activeTouchPointers = new Set<number>();
+
+      const cancelDirectDrag = (restorePos: boolean) => {
+        if (!directDragPartId) return;
+        const ctx = sceneCtxRef.current;
+        const targetGroup = ctx?.partGroups.get(directDragPartId);
+        if (restorePos && targetGroup) {
+          targetGroup.position.copy(_dragStartPos);
+          selectionBox.update();
+          requestRender();
+        }
+        directDragPartId = null;
+        directDragPointerId = null;
+        directDragMoved = false;
+        directDragVertical = false;
+        if (!gizmoDragging) controls.enabled = true;
+        renderer.domElement.style.cursor = '';
+      };
+
+      const onPointerDown = (e: PointerEvent) => {
+        if (e.pointerType === 'touch') {
+          activeTouchPointers.add(e.pointerId);
+          // Second finger means pinch-zoom/pan — restore part position and yield immediately to OrbitControls
+          if (activeTouchPointers.size > 1) {
+            hadMultiTouch = true;
+            cancelDirectDrag(true);
+            return;
+          }
+          hadMultiTouch = false;
+        }
+
+        const isPrimary = e.pointerType === 'touch' || e.button === 0;
+        downX = e.clientX;
+        downY = e.clientY;
+        downOnCanvas = true;
+        downPointerId = e.pointerId;
+        downIsPrimary = isPrimary;
+
+        // TransformControls X/Y/Z arrows always have highest priority
+        if (gizmoDragging || transformControls.axis !== null) return;
+        if (!isPrimary) return;
+        if (transformModeRef.current !== 'translate' || explodedRef.current > 0.001) return;
+
+        // Strict select-first behavior on BOTH mouse and touch:
+        // dragging over an unselected part ALWAYS orbits the camera instead of moving it.
+        const selectedId = selectedIdRef.current;
+        if (!selectedId) return;
+
+        const hitPartId = raycastPartAt(e.clientX, e.clientY);
+        if (hitPartId !== selectedId) return;
+
+        const partMeta = partsRef.current.find((p) => p.id === hitPartId);
+        if (!partMeta || partMeta.locked) return;
+
+        const targetGroup = sceneCtxRef.current?.partGroups.get(hitPartId);
+        if (!targetGroup || !targetGroup.visible) return;
+
+        if (e.shiftKey && e.pointerType !== 'touch') {
+          camera.getWorldDirection(_dragPlaneNormal);
+          _dragPlaneNormal.y = 0;
+          if (_dragPlaneNormal.lengthSq() < 0.001) _dragPlaneNormal.set(0, 0, 1);
+          _dragPlaneNormal.normalize();
+          _dragPlane.setFromNormalAndCoplanarPoint(_dragPlaneNormal, targetGroup.position);
+          directDragVertical = true;
+        } else {
+          _dragPlane.setFromNormalAndCoplanarPoint(_upAxis, targetGroup.position);
+          directDragVertical = false;
+        }
+
+        if (!_raycaster.ray.intersectPlane(_dragPlane, _dragHit)) return;
+
+        directDragPartId = hitPartId;
+        directDragPointerId = e.pointerId;
+        directDragMoved = false;
+        _dragStartPos.copy(targetGroup.position);
+        _dragOffset.copy(targetGroup.position).sub(_dragHit);
+        controls.enabled = false;
+        renderer.domElement.style.cursor = 'grabbing';
+      };
+
+      const onPointerMove = (e: PointerEvent) => {
+        if (directDragPartId && e.pointerId === directDragPointerId) {
+          if (e.pointerType === 'touch' && activeTouchPointers.size > 1) return;
+          const dist = Math.hypot(e.clientX - downX, e.clientY - downY);
+          if (!directDragMoved && dist > 4) {
+            directDragMoved = true;
+          }
+          if (!directDragMoved) return;
+
+          const targetGroup = sceneCtxRef.current?.partGroups.get(directDragPartId);
+          if (!targetGroup || !setPointerNdc(e.clientX, e.clientY)) return;
+          _raycaster.setFromCamera(_pointer, camera);
+          if (!_raycaster.ray.intersectPlane(_dragPlane, _dragHit)) return;
+
+          const snap = snapEnabledRef.current ? 0.1 : 0;
+          const applySnap = (val: number) =>
+            snap > 0 ? Math.round(val / snap) * snap : val;
+
+          if (directDragVertical) {
+            const nextY = THREE.MathUtils.clamp(applySnap(_dragHit.y + _dragOffset.y), 0, 6);
+            targetGroup.position.y = nextY;
+          } else {
+            const nextX = THREE.MathUtils.clamp(applySnap(_dragHit.x + _dragOffset.x), -8, 8);
+            const nextZ = THREE.MathUtils.clamp(applySnap(_dragHit.z + _dragOffset.z), -8, 8);
+            targetGroup.position.x = nextX;
+            targetGroup.position.z = nextZ;
+          }
+
+          selectionBox.update();
+          requestRender();
+          return;
+        }
+
+        // Only show grab cursor when hovering the ALREADY-SELECTED unlocked part in translate mode
+        if (e.pointerType === 'mouse' && e.target === renderer.domElement) {
+          const selectedId = selectedIdRef.current;
+          if (
+            selectedId &&
+            !gizmoDragging &&
+            transformControls.axis === null &&
+            transformModeRef.current === 'translate' &&
+            explodedRef.current <= 0.001
+          ) {
+            const hoveredId = raycastPartAt(e.clientX, e.clientY);
+            const partMeta =
+              hoveredId === selectedId
+                ? partsRef.current.find((p) => p.id === hoveredId)
+                : undefined;
+            renderer.domElement.style.cursor = partMeta && !partMeta.locked ? 'grab' : '';
+          } else if (renderer.domElement.style.cursor) {
+            renderer.domElement.style.cursor = '';
+          }
+        }
+      };
+
+      const onPointerUp = (e: PointerEvent) => {
+        if (e.pointerType === 'touch') {
+          activeTouchPointers.delete(e.pointerId);
+        }
+
+        if (directDragPartId && e.pointerId === directDragPointerId) {
+          const finishedId = directDragPartId;
+          const didMove = directDragMoved;
+          const targetGroup = sceneCtxRef.current?.partGroups.get(finishedId);
+          directDragPartId = null;
+          directDragPointerId = null;
+          directDragMoved = false;
+          directDragVertical = false;
+          downOnCanvas = false;
+          downPointerId = null;
+          downIsPrimary = false;
+          if (!gizmoDragging) controls.enabled = true;
+          renderer.domElement.style.cursor = '';
+
+          if (didMove && targetGroup) {
+            commitObjectTransform(targetGroup);
+          }
+          if (selectedIdRef.current !== finishedId) {
+            onSelectPartRef.current(finishedId);
+          }
+          return;
+        }
+
+        const wasCanvasPrimary =
+          downOnCanvas && downIsPrimary && e.pointerId === downPointerId;
+        const wasMultiTouch = hadMultiTouch;
+        if (e.pointerId === downPointerId) {
+          downOnCanvas = false;
+          downPointerId = null;
+          downIsPrimary = false;
+        }
+        if (e.pointerType === 'touch' && activeTouchPointers.size === 0) {
+          hadMultiTouch = false;
+        }
+
+        if (!wasCanvasPrimary || wasMultiTouch) return;
+        if (e.pointerType !== 'touch' && e.button !== 0) return;
+        if (gizmoDragging || performance.now() - gizmoJustEndedAt < 180) return;
+        if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
+        const hitPartId = raycastPartAt(e.clientX, e.clientY);
+        onSelectPartRef.current(hitPartId);
+      };
+
+      const onPointerCancel = (e: PointerEvent) => {
+        if (e.pointerType === 'touch') {
+          activeTouchPointers.delete(e.pointerId);
+          if (activeTouchPointers.size === 0) hadMultiTouch = false;
+        }
+        if (e.pointerId === downPointerId) {
+          downOnCanvas = false;
+          downPointerId = null;
+          downIsPrimary = false;
+        }
+        if (directDragPartId && e.pointerId === directDragPointerId) {
+          cancelDirectDrag(true);
+        }
+      };
+
+      const onWindowBlur = () => {
+        activeTouchPointers.clear();
+        hadMultiTouch = false;
+        downOnCanvas = false;
+        downPointerId = null;
+        downIsPrimary = false;
+        cancelDirectDrag(true);
+        if (!gizmoDragging) controls.enabled = true;
       };
 
       renderer.domElement.addEventListener('pointerdown', onPointerDown);
-      renderer.domElement.addEventListener('pointerup', onPointerUp);
+      window.addEventListener('pointermove', onPointerMove);
+      window.addEventListener('pointerup', onPointerUp);
+      window.addEventListener('pointercancel', onPointerCancel);
+      window.addEventListener('blur', onWindowBlur);
 
       let lastAspect = width / height;
       const fitRobotCamera = () => {
@@ -764,6 +997,7 @@ export const RobotViewport = forwardRef<RobotViewportHandle, RobotViewportProps>
         camera.aspect = nextAspect;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
+        transformControls.setSize(isTouchPreferred() ? 0.92 : 0.85);
         // Refit automatically when switching between portrait (mobile) and landscape (desktop)
         const aspectChangedSharply =
           Math.abs(nextAspect - lastAspect) / Math.max(lastAspect, 0.1) > 0.25;
@@ -793,6 +1027,7 @@ export const RobotViewport = forwardRef<RobotViewportHandle, RobotViewportProps>
         isSoftwareGl,
         requestRender,
         animateToCamera,
+        cancelDirectDrag,
       };
 
       if (!isSoftwareGl) {
@@ -807,7 +1042,10 @@ export const RobotViewport = forwardRef<RobotViewportHandle, RobotViewportProps>
         clearTimeout(frameId);
         resizeObserver.disconnect();
         renderer.domElement.removeEventListener('pointerdown', onPointerDown);
-        renderer.domElement.removeEventListener('pointerup', onPointerUp);
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('pointerup', onPointerUp);
+        window.removeEventListener('pointercancel', onPointerCancel);
+        window.removeEventListener('blur', onWindowBlur);
         renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
         renderer.domElement.removeEventListener('webglcontextrestored', handleContextRestored);
         controls.dispose();
@@ -834,6 +1072,7 @@ export const RobotViewport = forwardRef<RobotViewportHandle, RobotViewportProps>
       const ctx = sceneCtxRef.current;
       if (!ctx) return;
 
+      ctx.cancelDirectDrag(false);
       ctx.transformControls.detach();
 
       // Clear previous meshes cleanly
@@ -886,10 +1125,16 @@ export const RobotViewport = forwardRef<RobotViewportHandle, RobotViewportProps>
       ctx.requestRender();
     }, [parts]);
 
-    // Sync selection & transform gizmo mode
+    // Sync selection & transform gizmo mode (also cancel any active direct drag cleanly)
     useEffect(() => {
+      const ctx = sceneCtxRef.current;
+      if (!ctx) return;
+      ctx.cancelDirectDrag(true);
+      if (transformMode !== 'translate' || explodedAmount > 0.001) {
+        ctx.renderer.domElement.style.cursor = '';
+      }
       syncSelectionGizmo();
-      sceneCtxRef.current?.requestRender();
+      ctx.requestRender();
     }, [selectedPartId, transformMode, explodedAmount]);
 
     // Sync snap-to-grid setting (10mm translation / 15° rotation / 5% scale)

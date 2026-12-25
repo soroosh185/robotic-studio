@@ -128,7 +128,7 @@ export function PartInspectorDrawer({
 
       <aside
         aria-label="ویژگی‌های قطعه انتخاب‌شده"
-        className="animate-sheet-up lg:animate-drawer-left studio-glass pb-safe fixed right-0 bottom-0 left-0 z-40 flex max-h-[80dvh] w-full flex-col overflow-hidden rounded-t-3xl shadow-2xl lg:top-[4.5rem] lg:right-auto lg:bottom-24 lg:left-5 lg:z-20 lg:max-h-none lg:w-[324px] lg:rounded-2xl"
+        className="animate-sheet-up lg:animate-drawer-left studio-glass pb-safe fixed right-0 bottom-0 left-0 z-40 flex max-h-[80dvh] w-full flex-col overflow-hidden rounded-t-3xl shadow-2xl lg:top-[4.5rem] lg:right-auto lg:bottom-24 lg:left-5 lg:z-20 lg:max-h-none lg:w-[292px] lg:rounded-2xl xl:w-[320px]"
       >
         {/* Mobile grab handle */}
         <div className="flex justify-center pt-2.5 pb-1 lg:hidden" aria-hidden="true">

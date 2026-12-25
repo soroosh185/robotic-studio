@@ -246,7 +246,7 @@ function makeLcdTexture(maxAnisotropy: number) {
 
   ctx.fillStyle = '#112202';
   ctx.font = 'bold 19px monospace';
-  ctx.fillText('RAZI ROBOT 16x2', 20, 36);
+  ctx.fillText('ROBOT STUDIO 16x2', 14, 36);
   ctx.fillText('V:12.4  RPM:240', 20, 70);
 
   const tex = new THREE.CanvasTexture(canvas);
@@ -272,7 +272,7 @@ function makeOledTexture(maxAnisotropy: number) {
 
   ctx.fillStyle = '#38bdf8';
   ctx.font = 'bold 20px monospace';
-  ctx.fillText('RAZI ROBOTIC', 24, 46);
+  ctx.fillText('ROBOTIC STUDIO', 20, 46);
 
   ctx.fillStyle = '#fb923c';
   ctx.font = '15px monospace';
@@ -317,7 +317,7 @@ function makeContactShadowTexture() {
 export function createProceduralTextureSet(maxAnisotropy: number): ProceduralTextureSet {
   const { carbonAlbedo, carbonBump } = makeCarbonWeaveTextures(maxAnisotropy);
   const brushedBump = makeBrushedMetalBump(maxAnisotropy);
-  const pcbAlbedo = makePcbTexture(maxAnisotropy, '#145334', '#1f7a4c', 'RAZI CTRL-V4');
+  const pcbAlbedo = makePcbTexture(maxAnisotropy, '#145334', '#1f7a4c', 'CTRL-V4 STD');
   const pcbBlue = makePcbTexture(maxAnisotropy, '#0e4c6b', '#1b6f99', 'ARDUINO-STD');
   const pcbBlack = makePcbTexture(maxAnisotropy, '#161b22', '#2b3441', 'COMPUTE-SOM');
   const pcbRed = makePcbTexture(maxAnisotropy, '#7f1d1d', '#a62c2c', 'DRV-HBRIDGE');

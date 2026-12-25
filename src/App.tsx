@@ -27,6 +27,7 @@ import {
   Trash2,
   Undo2,
   Wand2,
+  X,
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
@@ -130,6 +131,7 @@ export default function App() {
   projectRef.current = project;
 
   const [selectedPartId, setSelectedPartId] = useState<string | null>(null);
+  const [inspectorOpen, setInspectorOpen] = useState(false);
   const [showPartsDrawer, setShowPartsDrawer] = useState(
     () => (typeof window !== 'undefined' ? window.innerWidth >= 1024 : false),
   );
@@ -174,11 +176,18 @@ export default function App() {
 
   const selectedPart = selectedPartIndex >= 0 ? project.parts[selectedPartIndex] : null;
 
-  // Mutual exclusivity on mobile/tablet (<1024px) so two sheets never overlap
+  // On desktop (>=1024px) open the floating side inspector; on mobile/tablet keep the canvas clear so users can drag directly with touch.
   const handleSelectPart = useCallback((id: string | null) => {
     setSelectedPartId(id);
-    if (id && window.innerWidth < 1024) {
+    if (!id) {
+      setInspectorOpen(false);
+      return;
+    }
+    if (window.innerWidth >= 1024) {
+      setInspectorOpen(true);
+    } else {
       setShowPartsDrawer(false);
+      setInspectorOpen(false);
     }
   }, []);
 
@@ -186,7 +195,7 @@ export default function App() {
     setShowPartsDrawer((prev) => {
       const next = !prev;
       if (next && window.innerWidth < 1024) {
-        setSelectedPartId(null);
+        setInspectorOpen(false);
       }
       return next;
     });
@@ -446,6 +455,7 @@ export default function App() {
         ...source,
         id: generateId('p'),
         name: `${source.name} (کپی)`,
+        locked: false,
         position: [source.position[0] + 0.35, source.position[1], source.position[2] + 0.2],
       };
       commitParts((prev) => [...prev, copy]);
@@ -730,8 +740,11 @@ export default function App() {
         if (activeModal !== 'none') setActiveModal('none');
         else if (desktopViewMenuOpen) setDesktopViewMenuOpen(false);
         else if (mobileToolsOpen) setMobileToolsOpen(false);
-        else if (selectedPartId) setSelectedPartId(null);
-        else if (showPartsDrawer) setShowPartsDrawer(false);
+        else if (inspectorOpen && window.innerWidth < 1024) setInspectorOpen(false);
+        else if (selectedPartId) {
+          setSelectedPartId(null);
+          setInspectorOpen(false);
+        } else if (showPartsDrawer) setShowPartsDrawer(false);
         return;
       }
 
@@ -767,6 +780,7 @@ export default function App() {
     activeModal,
     desktopViewMenuOpen,
     mobileToolsOpen,
+    inspectorOpen,
     selectedPartId,
     showPartsDrawer,
     handleUndo,
@@ -913,7 +927,9 @@ export default function App() {
             isLightViewport ? 'bg-white/80 backdrop-blur-sm' : 'bg-[#0b0f16]/55 backdrop-blur-[2px]'
           } ${
             showPartsDrawer
-              ? 'pointer-events-none opacity-0 lg:pointer-events-auto lg:right-[396px] lg:opacity-100'
+              ? `pointer-events-none opacity-0 lg:pointer-events-auto lg:right-[352px] xl:right-[392px] lg:opacity-100 ${
+                  inspectorOpen ? 'lg:max-w-[calc(100vw-680px)] xl:max-w-[min(420px,calc(100vw-760px))]' : ''
+                }`
               : 'opacity-100'
           }`}
         >
@@ -966,8 +982,12 @@ export default function App() {
 
         {/* Quick Camera Zoom Controls for trackpad & touch users */}
         <div
-          className={`studio-glass absolute bottom-[4.75rem] left-3 z-20 flex-col gap-0.5 rounded-2xl p-1 shadow-xl transition-all duration-150 md:bottom-5 md:left-5 ${
-            selectedPart
+          className={`studio-glass absolute left-3 z-20 flex-col gap-0.5 rounded-2xl p-1 shadow-xl transition-all duration-150 md:left-5 ${
+            selectedPart && !inspectorOpen && !showPartsDrawer && !mobileToolsOpen
+              ? 'bottom-[9.35rem] md:bottom-[9.75rem] lg:bottom-5'
+              : 'bottom-[4.75rem] md:bottom-5'
+          } ${
+            inspectorOpen
               ? 'hidden'
               : mobileToolsOpen || showPartsDrawer
                 ? 'hidden lg:flex'
@@ -1037,8 +1057,8 @@ export default function App() {
           />
         )}
 
-        {/* Selected Part Inspector Drawer (Desktop) / Bottom Sheet (Mobile) */}
-        {selectedPart && (
+        {/* Selected Part Inspector Drawer (Desktop side panel) / Bottom Sheet (Mobile only when user taps Edit) */}
+        {selectedPart && inspectorOpen && (
           <PartInspectorDrawer
             part={selectedPart}
             partIndex={selectedPartIndex}
@@ -1050,8 +1070,57 @@ export default function App() {
             onDelete={handleDeletePart}
             onSnapToGround={handleSnapToGround}
             onSnapToChassis={handleSnapToChassis}
-            onClose={() => setSelectedPartId(null)}
+            onClose={() => {
+              setInspectorOpen(false);
+              if (window.innerWidth >= 1024) setSelectedPartId(null);
+            }}
           />
+        )}
+
+        {/* Non-blocking selected part pill on mobile/tablet so users can drag freely and open Edit only when needed */}
+        {selectedPart && !inspectorOpen && !showPartsDrawer && !mobileToolsOpen && (
+          <div className="pointer-events-none absolute right-3 bottom-[4.75rem] left-3 z-20 flex justify-center md:bottom-[5.25rem] lg:hidden">
+            <div className="studio-glass pointer-events-auto flex max-w-full items-center gap-2 rounded-2xl border border-[#f97316]/35 px-3 py-2 shadow-2xl">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[#f97316]" aria-hidden="true" />
+              <div className="min-w-0 flex-1">
+                <p className="max-w-[160px] truncate text-xs font-semibold text-white">
+                  {selectedPart.name}
+                </p>
+                <p className="text-[10px] leading-tight text-slate-300">
+                  {selectedPart.locked
+                    ? 'قفل‌شده'
+                    : explodedAmount > 0.001
+                      ? 'برای جابجایی، نمای انفجاری را صفر کنید'
+                      : transformMode === 'translate'
+                        ? 'برای جابجایی، روی قطعه بکشید'
+                        : transformMode === 'rotate'
+                          ? 'از حلقه‌ها برای چرخش استفاده کنید'
+                          : transformMode === 'scale'
+                            ? 'از دستگیره‌ها برای تغییر اندازه استفاده کنید'
+                            : 'حالت انتخاب فعال است'}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setInspectorOpen(true)}
+                className="flex h-8 shrink-0 items-center gap-1 rounded-xl bg-[#f97316] px-2.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#ea580c]"
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5" />
+                <span>ویرایش</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedPartId(null);
+                  setInspectorOpen(false);
+                }}
+                aria-label="لغو انتخاب قطعه"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/[0.07] text-slate-300 hover:bg-white/[0.15] hover:text-white"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
         )}
 
         {/* Mobile Floating Viewport Controls Strip (sits cleanly above mobile tab bar) */}
@@ -1208,9 +1277,13 @@ export default function App() {
 
         {/* Desktop Simplified, Labeled Bottom CAD Dock + Quick Selected-Part Strip */}
         <div className="pointer-events-none absolute right-0 bottom-4 left-0 z-20 hidden flex-col items-center gap-2 px-4 md:flex">
-          {/* Selected-part floating quick action strip (hidden while View popover is open so robot stays unobstructed) */}
+          {/* Selected-part floating quick action strip (hidden on lg+ when Inspector drawer is open to prevent overlapping side drawers) */}
           {selectedPart && !dockCollapsed && !desktopViewMenuOpen && (
-            <div className="animate-panel-fade studio-glass pointer-events-auto flex max-w-[min(700px,92vw)] items-center gap-1 rounded-2xl px-2.5 py-1.5 shadow-2xl">
+            <div
+              className={`animate-panel-fade studio-glass pointer-events-auto max-w-[min(700px,92vw)] items-center gap-1 rounded-2xl px-2.5 py-1.5 shadow-2xl ${
+                inspectorOpen ? 'flex lg:hidden' : 'flex'
+              }`}
+            >
               <span className="max-w-[150px] truncate border-l border-white/[0.09] pl-2.5 text-[11px] font-semibold text-white">
                 {selectedPart.name}
               </span>
@@ -1502,13 +1575,17 @@ export default function App() {
             id: 'inspector',
             label: 'ویرایش',
             icon: SlidersHorizontal,
-            active: Boolean(selectedPart),
+            active: Boolean(selectedPart && inspectorOpen),
             onClick: () => {
-              if (selectedPart) {
-                setSelectedPartId(null);
+              if (selectedPart && inspectorOpen) {
+                setInspectorOpen(false);
+              } else if (selectedPart) {
+                setShowPartsDrawer(false);
+                setInspectorOpen(true);
               } else if (project.parts.length > 0) {
                 setShowPartsDrawer(false);
                 setSelectedPartId(project.parts[0].id);
+                setInspectorOpen(true);
               } else {
                 showToast('ابتدا یک قطعه اضافه کنید.', 'error');
               }
