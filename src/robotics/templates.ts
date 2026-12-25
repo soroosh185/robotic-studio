@@ -16,7 +16,7 @@ function nowIso(): string {
 export const ROBOT_TEMPLATES: RobotTemplate[] = [
   {
     id: 'rover_4wd',
-    name: 'ربات کاوشگر رازی ۱ (4WD)',
+    name: 'ربات کاوشگر ۱ (4WD)',
     category: 'rover',
     description:
       'ربات چهارچرخ خودران با شاسی دوطبقه آلومینیومی، ۴ موتور گیربکس‌دار، اسکنر لایدار ۳۶۰ درجه، دوربین استریو، سنسور اولتراسونیک و برد کنترلر مرکزی.',
@@ -24,7 +24,7 @@ export const ROBOT_TEMPLATES: RobotTemplate[] = [
       const ts = nowIso();
       return {
         id: 'proj-rover-4wd-razi',
-        name: 'ربات کاوشگر رازی ۱ (4WD)',
+        name: 'ربات کاوشگر ۱ (4WD)',
         category: 'rover',
         description:
           'ربات چهارچرخ خودران با شاسی دوطبقه آلومینیومی، اسکنر لایدار، دوربین استریو و سیستم تغذیه لیتیوم‌پلیمر.',
@@ -462,7 +462,7 @@ export const ROBOT_TEMPLATES: RobotTemplate[] = [
         id: `proj-empty-${Date.now().toString(36)}`,
         name: 'پروژه رباتیک جدید',
         category: 'custom',
-        description: 'طراحی جدید در استودیوی طراحی رباتیک رازی.',
+        description: 'طراحی جدید در استودیوی رباتیک.',
         createdAt: ts,
         updatedAt: ts,
         customBom: [],

@@ -811,7 +811,7 @@ export default function App() {
           <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#f97316]/15 text-[#f97316]">
             <Box className="h-3.5 w-3.5" />
           </span>
-          رازی رباتیک
+          استودیوی رباتیک
         </button>
 
         {/* Zone 2: Desktop Primary Navigation (4 concise single-line links) */}
