@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 146" width="1200" height="146" role="img" aria-label="Workflow">
+  <defs>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111822" />
+      <stop offset="100%" stop-color="#0B1017" />
+    </linearGradient>
+    <style>
+      .step-num {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        fill: #FB923C;
+        letter-spacing: 1px;
+      }
+      .step-title {
+        font-family: 'Vazirmatn', 'IRANSans', Tahoma, 'Segoe UI', system-ui, sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+        fill: #F1F5F9;
+      }
+      .step-sub {
+        font-family: 'Vazirmatn', 'IRANSans', Tahoma, 'Segoe UI', system-ui, sans-serif;
+        font-size: 12.5px;
+        fill: #94A3B8;
+      }
+      .flow-dot {
+        animation: flow 3.6s linear infinite;
+      }
+      .flow-dot-2 {
+        animation: flow 3.6s linear 1.2s infinite;
+      }
+      .flow-dot-3 {
+        animation: flow 3.6s linear 2.4s infinite;
+      }
+      .node-pulse-1 { animation: nodeGlow 3.6s ease-in-out infinite; }
+      .node-pulse-2 { animation: nodeGlow 3.6s ease-in-out 0.9s infinite; }
+      .node-pulse-3 { animation: nodeGlow 3.6s ease-in-out 1.8s infinite; }
+      .node-pulse-4 { animation: nodeGlow 3.6s ease-in-out 2.7s infinite; }
+      @keyframes flow {
+        0% { transform: translateX(0px); opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { transform: translateX(-870px); opacity: 0; }
+      }
+      @keyframes nodeGlow {
+        0%, 100% { stroke: #233044; }
+        18% { stroke: #F97316; }
+        38% { stroke: #233044; }
+      }
+    </style>
+  </defs>
+
+  <!-- Outer subtle container -->
+  <rect x="1" y="1" width="1198" height="144" rx="16" fill="#090D13" stroke="#1E293B" stroke-width="1.2" />
+
+  <!-- Connecting RTL dashed track -->
+  <line x1="160" y1="73" x2="1040" y2="73" stroke="#233044" stroke-width="2" stroke-dasharray="6 8" />
+  <circle class="flow-dot" cx="1040" cy="73" r="4" fill="#F97316" />
+  <circle class="flow-dot-2" cx="1040" cy="73" r="4" fill="#FB923C" />
+  <circle class="flow-dot-3" cx="1040" cy="73" r="3.5" fill="#FDBA74" />
+
+  <!-- Step 1 (Rightmost - RTL start) -->
+  <g transform="translate(924, 24)">
+    <rect class="node-pulse-1" width="246" height="98" rx="13" fill="url(#cardGrad)" stroke="#233044" stroke-width="1.6" />
+    <text x="123" y="29" text-anchor="middle" class="step-num">STEP 01</text>
+    <text x="123" y="56" text-anchor="middle" direction="rtl" class="step-title">قطعه یا قالب بردار</text>
+    <text x="123" y="80" text-anchor="middle" direction="rtl" class="step-sub">۱۱۴ قطعه یا ۴ الگوی آماده</text>
+  </g>
+
+  <!-- Step 2 -->
+  <g transform="translate(626, 24)">
+    <rect class="node-pulse-2" width="246" height="98" rx="13" fill="url(#cardGrad)" stroke="#233044" stroke-width="1.6" />
+    <text x="123" y="29" text-anchor="middle" class="step-num">STEP 02</text>
+    <text x="123" y="56" text-anchor="middle" direction="rtl" class="step-title">مونتاژ و تراز کن</text>
+    <text x="123" y="80" text-anchor="middle" direction="rtl" class="step-sub">چسبش دقیق، کپی و آینه</text>
+  </g>
+
+  <!-- Step 3 -->
+  <g transform="translate(328, 24)">
+    <rect class="node-pulse-3" width="246" height="98" rx="13" fill="url(#cardGrad)" stroke="#233044" stroke-width="1.6" />
+    <text x="123" y="29" text-anchor="middle" class="step-num">STEP 03</text>
+    <text x="123" y="56" text-anchor="middle" direction="rtl" class="step-title">وزن و خرج رو ببین</text>
+    <text x="123" y="80" text-anchor="middle" direction="rtl" class="step-sub">مرکز ثقل، توان و لیست مواد</text>
+  </g>
+
+  <!-- Step 4 (Leftmost - RTL end) -->
+  <g transform="translate(30, 24)">
+    <rect class="node-pulse-4" width="246" height="98" rx="13" fill="url(#cardGrad)" stroke="#233044" stroke-width="1.6" />
+    <text x="123" y="29" text-anchor="middle" class="step-num">STEP 04</text>
+    <text x="123" y="56" text-anchor="middle" direction="rtl" class="step-title">خروجی نهایی بگیر</text>
+    <text x="123" y="80" text-anchor="middle" class="step-sub">STL · OBJ · GLB · CSV · SQL</text>
+  </g>
+</svg>

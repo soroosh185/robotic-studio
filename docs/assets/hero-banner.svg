@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Razi Robotic Studio">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D12" />
+      <stop offset="55%" stop-color="#0E141C" />
+      <stop offset="100%" stop-color="#0A0E14" />
+    </linearGradient>
+    <radialGradient id="glow" cx="22%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.22" />
+      <stop offset="55%" stop-color="#F97316" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#F97316" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowR" cx="85%" cy="30%" r="35%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FB923C" stop-opacity="1" />
+      <stop offset="100%" stop-color="#F97316" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="sweep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0" />
+      <stop offset="50%" stop-color="#F97316" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#FDBA74" stop-opacity="0" />
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1E293B" stroke-width="0.9" stroke-opacity="0.45" />
+    </pattern>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="1198" height="298" rx="18" />
+    </clipPath>
+    <style>
+      .title {
+        font-family: 'Vazirmatn', 'IRANSans', Tahoma, 'Segoe UI', system-ui, sans-serif;
+        font-weight: 800;
+        fill: #F8FAFC;
+      }
+      .subtitle {
+        font-family: 'Vazirmatn', 'IRANSans', Tahoma, 'Segoe UI', system-ui, sans-serif;
+        font-weight: 400;
+        fill: #CBD5E1;
+      }
+      .mono {
+        font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+        letter-spacing: 1.6px;
+      }
+      .grid-drift {
+        animation: drift 18s linear infinite;
+      }
+      .lidar-spin {
+        transform-origin: 210px 152px;
+        animation: spin 14s linear infinite;
+      }
+      .lidar-spin-rev {
+        transform-origin: 210px 152px;
+        animation: spinRev 22s linear infinite;
+      }
+      .pulse-ring {
+        transform-origin: 210px 152px;
+        animation: pulseRing 3.6s ease-out infinite;
+      }
+      .pulse-ring-2 {
+        transform-origin: 210px 152px;
+        animation: pulseRing 3.6s ease-out 1.8s infinite;
+      }
+      .float-bot {
+        animation: floatBot 4.2s ease-in-out infinite;
+      }
+      .laser {
+        animation: laserScan 5.5s ease-in-out infinite;
+      }
+      .blink {
+        animation: blinkDot 1.8s ease-in-out infinite;
+      }
+      @keyframes drift {
+        0% { transform: translate(0, 0); }
+        100% { transform: translate(36px, 36px); }
+      }
+      @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes spinRev {
+        from { transform: rotate(360deg); }
+        to { transform: rotate(0deg); }
+      }
+      @keyframes pulseRing {
+        0% { transform: scale(0.55); opacity: 0.7; }
+        100% { transform: scale(1.45); opacity: 0; }
+      }
+      @keyframes floatBot {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-7px); }
+      }
+      @keyframes laserScan {
+        0% { transform: translateX(-380px); opacity: 0; }
+        18% { opacity: 1; }
+        82% { opacity: 1; }
+        100% { transform: translateX(1200px); opacity: 0; }
+      }
+      @keyframes blinkDot {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.25; }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <rect width="1200" height="300" fill="url(#bg)" />
+    <g class="grid-drift" opacity="0.75">
+      <rect x="-36" y="-36" width="1272" height="372" fill="url(#grid)" />
+    </g>
+    <rect width="1200" height="300" fill="url(#glow)" />
+    <rect width="1200" height="300" fill="url(#glowR)" />
+
+    <!-- Subtle CAD corner registration marks -->
+    <g stroke="#334155" stroke-width="1.4" opacity="0.8">
+      <path d="M22 34 V22 H34" fill="none" />
+      <path d="M1178 34 V22 H1166" fill="none" />
+      <path d="M22 266 V278 H34" fill="none" />
+      <path d="M1178 266 V278 H1166" fill="none" />
+    </g>
+
+    <!-- Left animated CAD Lidar & Isometric Robot Emblem -->
+    <g>
+      <circle class="pulse-ring" cx="210" cy="152" r="88" fill="none" stroke="#F97316" stroke-width="1.6" />
+      <circle class="pulse-ring-2" cx="210" cy="152" r="88" fill="none" stroke="#FB923C" stroke-width="1.2" />
+
+      <g class="lidar-spin-rev" opacity="0.55">
+        <circle cx="210" cy="152" r="102" fill="none" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 10" />
+        <line x1="210" y1="42" x2="210" y2="54" stroke="#F97316" stroke-width="2" />
+        <line x1="210" y1="250" x2="210" y2="262" stroke="#F97316" stroke-width="2" />
+        <line x1="100" y1="152" x2="112" y2="152" stroke="#38BDF8" stroke-width="1.8" />
+        <line x1="308" y1="152" x2="320" y2="152" stroke="#38BDF8" stroke-width="1.8" />
+      </g>
+
+      <g class="lidar-spin">
+        <circle cx="210" cy="152" r="78" fill="none" stroke="#F97316" stroke-width="1.6" stroke-opacity="0.45" stroke-dasharray="32 18 8 18" />
+        <circle cx="288" cy="152" r="4" fill="#FB923C" />
+        <circle cx="132" cy="152" r="2.8" fill="#38BDF8" />
+      </g>
+
+      <!-- Isometric floating cube / chassis icon (outer g holds position, inner g animates) -->
+      <g transform="translate(210, 152)">
+        <ellipse cx="0" cy="48" rx="34" ry="10" fill="#F97316" opacity="0.18" />
+        <g class="float-bot">
+          <polygon points="0,-42 42,-18 0,6 -42,-18" fill="#1E293B" stroke="#F97316" stroke-width="2" stroke-linejoin="round" />
+          <polygon points="-42,-18 0,6 0,40 -42,16" fill="#0F172A" stroke="#475569" stroke-width="1.8" stroke-linejoin="round" />
+          <polygon points="42,-18 0,6 0,40 42,16" fill="#162032" stroke="#F97316" stroke-opacity="0.75" stroke-width="1.8" stroke-linejoin="round" />
+          <!-- Lidar dome on top -->
+          <ellipse cx="0" cy="-22" rx="14" ry="7.5" fill="#F97316" fill-opacity="0.92" />
+          <ellipse cx="0" cy="-27" rx="14" ry="7" fill="#0F172A" stroke="#FDBA74" stroke-width="1.6" />
+          <!-- Stereo eye indicator -->
+          <circle cx="-18" cy="12" r="3.2" fill="#38BDF8" />
+          <circle cx="-28" cy="6" r="3.2" fill="#38BDF8" />
+        </g>
+      </g>
+    </g>
+
+    <!-- Right-aligned Persian Copy -->
+    <g>
+      <!-- Status tag -->
+      <circle class="blink" cx="1126" cy="78" r="4.5" fill="#F97316" />
+      <text x="1112" y="83" text-anchor="end" class="mono" font-size="13" fill="#FB923C">RAZI ROBOTIC STUDIO</text>
+
+      <!-- Main Title -->
+      <text x="1130" y="156" text-anchor="start" direction="rtl" class="title" font-size="60">رازی رباتیک</text>
+
+      <!-- Short natural tagline -->
+      <text x="1130" y="202" text-anchor="start" direction="rtl" class="subtitle" font-size="21">رباتت رو قبل از خرید قطعه و برش، مستقیم توی مرورگر ببند و تست کن</text>
+
+      <!-- Crisp technical pill labels -->
+      <g transform="translate(0, 232)">
+        <rect x="976" y="0" width="154" height="30" rx="8" fill="#131B26" stroke="#293548" />
+        <text x="1053" y="20" text-anchor="middle" class="mono" font-size="12" fill="#E2E8F0">114 REAL PARTS</text>
+
+        <rect x="794" y="0" width="170" height="30" rx="8" fill="#131B26" stroke="#293548" />
+        <text x="879" y="20" text-anchor="middle" class="mono" font-size="12" fill="#E2E8F0">STL · OBJ · GLB</text>
+
+        <rect x="614" y="0" width="168" height="30" rx="8" fill="#131B26" stroke="#293548" />
+        <text x="698" y="20" text-anchor="middle" class="mono" font-size="12" fill="#FDBA74">PHP 8.1+ · NODE</text>
+      </g>
+    </g>
+
+    <!-- Bottom animated scan beam -->
+    <rect x="0" y="295" width="1200" height="2" fill="#1E293B" opacity="0.6" />
+    <rect class="laser" x="0" y="294" width="320" height="3.5" rx="2" fill="url(#sweep)" />
+  </g>
+
+  <rect x="1" y="1" width="1198" height="298" rx="18" fill="none" stroke="#1E293B" stroke-width="1.5" />
+</svg>

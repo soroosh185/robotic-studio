@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 18" width="1200" height="18" aria-hidden="true">
+  <defs>
+    <linearGradient id="pulse" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FB923C" stop-opacity="1" />
+      <stop offset="100%" stop-color="#F97316" stop-opacity="0" />
+    </linearGradient>
+    <style>
+      .glide {
+        animation: slide 4.8s ease-in-out infinite;
+      }
+      @keyframes slide {
+        0% { transform: translateX(-260px); opacity: 0; }
+        20% { opacity: 0.95; }
+        80% { opacity: 0.95; }
+        100% { transform: translateX(1200px); opacity: 0; }
+      }
+    </style>
+  </defs>
+  <line x1="0" y1="9" x2="1200" y2="9" stroke="#1E293B" stroke-width="1.5" />
+  <rect class="glide" x="0" y="7.5" width="240" height="3" rx="1.5" fill="url(#pulse)" />
+</svg>
