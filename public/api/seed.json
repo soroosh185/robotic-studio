@@ -1,0 +1,1606 @@
+[
+  {
+    "id": "proj-rover-4wd-razi",
+    "name": "ربات کاوشگر رازی ۱ (4WD)",
+    "category": "rover",
+    "description": "ربات چهارچرخ خودران با شاسی دوطبقه آلومینیومی، اسکنر لایدار، دوربین استریو و سیستم تغذیه لیتیوم‌پلیمر.",
+    "createdAt": "2026-12-25T17:18:02.891Z",
+    "updatedAt": "2026-12-25T17:18:02.891Z",
+    "customBom": [
+      {
+        "id": "bom-fasteners",
+        "label": "ست پیچ و مهره M3 استیل",
+        "category": "chassis",
+        "quantity": 1,
+        "unitMassG": 65,
+        "unitPriceToman": 120000,
+        "powerMa": 0,
+        "notes": "اتصالات شاسی و موتورها"
+      },
+      {
+        "id": "bom-wiring",
+        "label": "دسته‌سیم سیلیکونی و کانکتور XT60",
+        "category": "electronics",
+        "quantity": 1,
+        "unitMassG": 48,
+        "unitPriceToman": 185000,
+        "powerMa": 0,
+        "notes": "کابل‌کشی قدرت و سیگنال"
+      }
+    ],
+    "parts": [
+      {
+        "id": "rover-chassis-low",
+        "name": "شاسی اصلی (طبقه پایین)",
+        "type": "chassis_plate",
+        "category": "chassis",
+        "position": [
+          0,
+          0.67,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 215,
+          "height": 10,
+          "depth": 310
+        },
+        "material": "anodized_dark",
+        "massG": 360,
+        "unitPriceToman": 480000,
+        "powerMa": 0,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "rover_plate_220x300",
+        "modelCode": "ALU-DECK-220x300"
+      },
+      {
+        "id": "rover-chassis-top",
+        "name": "عرشه سنسور (طبقه بالا)",
+        "type": "chassis_plate",
+        "category": "chassis",
+        "position": [
+          0,
+          1.32,
+          -0.06
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 195,
+          "height": 8,
+          "depth": 255
+        },
+        "material": "carbon_fiber",
+        "massG": 210,
+        "unitPriceToman": 480000,
+        "powerMa": 0,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "rover_plate_220x300",
+        "modelCode": "ALU-DECK-220x300"
+      },
+      {
+        "id": "rover-standoff-fl",
+        "name": "اسپیسر جلو چپ",
+        "type": "hex_standoff",
+        "category": "chassis",
+        "position": [
+          -0.82,
+          0.77,
+          0.92
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 10,
+          "height": 55,
+          "depth": 10
+        },
+        "material": "brass",
+        "massG": 16,
+        "unitPriceToman": 28000,
+        "powerMa": 0,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "standoff_m3_60",
+        "modelCode": "SO-BR-M3x60"
+      },
+      {
+        "id": "rover-standoff-fr",
+        "name": "اسپیسر جلو راست",
+        "type": "hex_standoff",
+        "category": "chassis",
+        "position": [
+          0.82,
+          0.77,
+          0.92
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 10,
+          "height": 55,
+          "depth": 10
+        },
+        "material": "brass",
+        "massG": 16,
+        "unitPriceToman": 28000,
+        "powerMa": 0,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "standoff_m3_60",
+        "modelCode": "SO-BR-M3x60"
+      },
+      {
+        "id": "rover-standoff-bl",
+        "name": "اسپیسر عقب چپ",
+        "type": "hex_standoff",
+        "category": "chassis",
+        "position": [
+          -0.82,
+          0.77,
+          -1.04
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 10,
+          "height": 55,
+          "depth": 10
+        },
+        "material": "brass",
+        "massG": 16,
+        "unitPriceToman": 28000,
+        "powerMa": 0,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "standoff_m3_60",
+        "modelCode": "SO-BR-M3x60"
+      },
+      {
+        "id": "rover-standoff-br",
+        "name": "اسپیسر عقب راست",
+        "type": "hex_standoff",
+        "category": "chassis",
+        "position": [
+          0.82,
+          0.77,
+          -1.04
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 10,
+          "height": 55,
+          "depth": 10
+        },
+        "material": "brass",
+        "massG": 16,
+        "unitPriceToman": 28000,
+        "powerMa": 0,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "standoff_m3_60",
+        "modelCode": "SO-BR-M3x60"
+      },
+      {
+        "id": "rover-wheel-fl",
+        "name": "چرخ جلو چپ",
+        "type": "wheel_assembly",
+        "category": "drive",
+        "position": [
+          -1.32,
+          0,
+          0.98
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 46,
+          "height": 96,
+          "depth": 96
+        },
+        "material": "rubber",
+        "color": "#f97316",
+        "massG": 120,
+        "unitPriceToman": 220000,
+        "powerMa": 0,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "wheel_96mm_rover",
+        "modelCode": "WHL-RVR-96x42"
+      },
+      {
+        "id": "rover-wheel-fr",
+        "name": "چرخ جلو راست",
+        "type": "wheel_assembly",
+        "category": "drive",
+        "position": [
+          1.32,
+          0,
+          0.98
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 46,
+          "height": 96,
+          "depth": 96
+        },
+        "material": "rubber",
+        "color": "#f97316",
+        "massG": 120,
+        "unitPriceToman": 220000,
+        "powerMa": 0,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "wheel_96mm_rover",
+        "modelCode": "WHL-RVR-96x42"
+      },
+      {
+        "id": "rover-wheel-bl",
+        "name": "چرخ عقب چپ",
+        "type": "wheel_assembly",
+        "category": "drive",
+        "position": [
+          -1.32,
+          0,
+          -0.98
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 46,
+          "height": 96,
+          "depth": 96
+        },
+        "material": "rubber",
+        "color": "#f97316",
+        "massG": 120,
+        "unitPriceToman": 220000,
+        "powerMa": 0,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "wheel_96mm_rover",
+        "modelCode": "WHL-RVR-96x42"
+      },
+      {
+        "id": "rover-wheel-br",
+        "name": "چرخ عقب راست",
+        "type": "wheel_assembly",
+        "category": "drive",
+        "position": [
+          1.32,
+          0,
+          -0.98
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 46,
+          "height": 96,
+          "depth": 96
+        },
+        "material": "rubber",
+        "color": "#f97316",
+        "massG": 120,
+        "unitPriceToman": 220000,
+        "powerMa": 0,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "wheel_96mm_rover",
+        "modelCode": "WHL-RVR-96x42"
+      },
+      {
+        "id": "rover-motor-fl",
+        "name": "موتور جلو چپ",
+        "type": "dc_motor",
+        "category": "drive",
+        "position": [
+          -0.74,
+          0.29,
+          0.98
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 64,
+          "height": 38,
+          "depth": 38
+        },
+        "material": "brushed_aluminum",
+        "massG": 185,
+        "unitPriceToman": 540000,
+        "powerMa": 450,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "jgb37_520_12v",
+        "modelCode": "JGB37-520-12V"
+      },
+      {
+        "id": "rover-motor-fr",
+        "name": "موتور جلو راست",
+        "type": "dc_motor",
+        "category": "drive",
+        "position": [
+          0.74,
+          0.29,
+          0.98
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 64,
+          "height": 38,
+          "depth": 38
+        },
+        "material": "brushed_aluminum",
+        "massG": 185,
+        "unitPriceToman": 540000,
+        "powerMa": 450,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "jgb37_520_12v",
+        "modelCode": "JGB37-520-12V"
+      },
+      {
+        "id": "rover-motor-bl",
+        "name": "موتور عقب چپ",
+        "type": "dc_motor",
+        "category": "drive",
+        "position": [
+          -0.74,
+          0.29,
+          -0.98
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 64,
+          "height": 38,
+          "depth": 38
+        },
+        "material": "brushed_aluminum",
+        "massG": 185,
+        "unitPriceToman": 540000,
+        "powerMa": 450,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "jgb37_520_12v",
+        "modelCode": "JGB37-520-12V"
+      },
+      {
+        "id": "rover-motor-br",
+        "name": "موتور عقب راست",
+        "type": "dc_motor",
+        "category": "drive",
+        "position": [
+          0.74,
+          0.29,
+          -0.98
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 64,
+          "height": 38,
+          "depth": 38
+        },
+        "material": "brushed_aluminum",
+        "massG": 185,
+        "unitPriceToman": 540000,
+        "powerMa": 450,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "jgb37_520_12v",
+        "modelCode": "JGB37-520-12V"
+      },
+      {
+        "id": "rover-battery",
+        "name": "پک باتری لیتیوم‌پلیمر 3S",
+        "type": "lipo_battery",
+        "category": "electronics",
+        "position": [
+          0,
+          0.77,
+          -0.35
+        ],
+        "rotation": [
+          0,
+          90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 138,
+          "height": 37,
+          "depth": 44
+        },
+        "material": "abs_slate",
+        "color": "#2563eb",
+        "massG": 365,
+        "unitPriceToman": 2150000,
+        "powerMa": 0,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "lipo_3s_5200",
+        "modelCode": "LIPO-3S-5200-35C"
+      },
+      {
+        "id": "rover-driver-f",
+        "name": "درایور موتورهای جلو",
+        "type": "motor_driver",
+        "category": "electronics",
+        "position": [
+          -0.46,
+          0.77,
+          0.55
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 43,
+          "height": 27,
+          "depth": 43
+        },
+        "material": "anodized_dark",
+        "massG": 26,
+        "unitPriceToman": 125000,
+        "powerMa": 60,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "l298n_dual",
+        "modelCode": "L298N-RED-2A"
+      },
+      {
+        "id": "rover-driver-b",
+        "name": "درایور موتورهای عقب",
+        "type": "motor_driver",
+        "category": "electronics",
+        "position": [
+          0.46,
+          0.77,
+          0.55
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 43,
+          "height": 27,
+          "depth": 43
+        },
+        "material": "anodized_dark",
+        "massG": 26,
+        "unitPriceToman": 125000,
+        "powerMa": 60,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "l298n_dual",
+        "modelCode": "L298N-RED-2A"
+      },
+      {
+        "id": "rover-lidar",
+        "name": "اسکنر لایدار ۳۶۰ درجه",
+        "type": "lidar_turret",
+        "category": "sensor",
+        "position": [
+          0,
+          1.4,
+          0.14
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 76,
+          "height": 46,
+          "depth": 76
+        },
+        "material": "anodized_dark",
+        "massG": 190,
+        "unitPriceToman": 4800000,
+        "powerMa": 420,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "rplidar_a1m8",
+        "modelCode": "SLAMTEC-A1M8"
+      },
+      {
+        "id": "rover-controller",
+        "name": "برد کنترلر اصلی (SBC)",
+        "type": "controller_pcb",
+        "category": "electronics",
+        "position": [
+          0,
+          1.4,
+          -0.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 85,
+          "height": 17,
+          "depth": 56
+        },
+        "material": "pcb_green",
+        "massG": 46,
+        "unitPriceToman": 5900000,
+        "powerMa": 1400,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "rpi5_8gb",
+        "modelCode": "RPI5-MODEL-B-8G"
+      },
+      {
+        "id": "rover-camera",
+        "name": "دوربین استریو جلو",
+        "type": "camera_module",
+        "category": "sensor",
+        "position": [
+          0,
+          1.4,
+          0.96
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 25,
+          "height": 24,
+          "depth": 12
+        },
+        "material": "pcb_green",
+        "massG": 6,
+        "unitPriceToman": 1450000,
+        "powerMa": 200,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "rpi_cam_v3",
+        "modelCode": "RPI-CAM-V3-12MP"
+      },
+      {
+        "id": "rover-ultra",
+        "name": "سنسور اولتراسونیک جلو",
+        "type": "ultrasonic_sensor",
+        "category": "sensor",
+        "position": [
+          0,
+          0.77,
+          1.46
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 45,
+          "height": 20,
+          "depth": 15
+        },
+        "material": "pcb_green",
+        "massG": 9,
+        "unitPriceToman": 85000,
+        "powerMa": 15,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "hc_sr04",
+        "modelCode": "HC-SR04"
+      },
+      {
+        "id": "rover-oled",
+        "name": "نمایشگر وضعیت OLED",
+        "type": "oled_display",
+        "category": "electronics",
+        "position": [
+          0,
+          1.4,
+          -1.24
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 28,
+          "height": 28,
+          "depth": 12
+        },
+        "material": "anodized_dark",
+        "massG": 8,
+        "unitPriceToman": 145000,
+        "powerMa": 20,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "oled_096_i2c",
+        "modelCode": "SSD1306-128x64"
+      }
+    ]
+  },
+  {
+    "id": "proj-arm-5dof",
+    "name": "بازوی رباتیک ۵ محور رومیزی",
+    "category": "arm",
+    "description": "بازوی رباتیک دقیق برای برداشتن و جابجایی قطعات سبک روی میز کار.",
+    "createdAt": "2026-12-25T17:18:02.893Z",
+    "updatedAt": "2026-12-25T17:17:02.891Z",
+    "customBom": [],
+    "parts": [
+      {
+        "id": "arm-base",
+        "name": "پایه سنگین میز کار",
+        "type": "chassis_plate",
+        "category": "chassis",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 220,
+          "height": 18,
+          "depth": 220
+        },
+        "material": "anodized_dark",
+        "massG": 680,
+        "unitPriceToman": 480000,
+        "powerMa": 0,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "rover_plate_220x300",
+        "modelCode": "ALU-DECK-220x300"
+      },
+      {
+        "id": "arm-turret",
+        "name": "محفظه گردان محور پایه",
+        "type": "enclosure_box",
+        "category": "chassis",
+        "position": [
+          0,
+          0.18,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 112,
+          "height": 54,
+          "depth": 112
+        },
+        "material": "brushed_aluminum",
+        "massG": 240,
+        "unitPriceToman": 290000,
+        "powerMa": 0,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "enclosure_140x105",
+        "modelCode": "ENC-ABS-140x105"
+      },
+      {
+        "id": "arm-servo-base",
+        "name": "سروو شانه (محور ۲)",
+        "type": "servo_motor",
+        "category": "drive",
+        "position": [
+          0,
+          0.72,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 41,
+          "height": 42,
+          "depth": 20
+        },
+        "material": "anodized_dark",
+        "massG": 55,
+        "unitPriceToman": 320000,
+        "powerMa": 350,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "mg996r_servo",
+        "modelCode": "TOWERPRO-MG996R"
+      },
+      {
+        "id": "arm-link-1",
+        "name": "بازوی اصلی پایین",
+        "type": "arm_link",
+        "category": "drive",
+        "position": [
+          0,
+          0.92,
+          -0.02
+        ],
+        "rotation": [
+          12,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 40,
+          "height": 180,
+          "depth": 36
+        },
+        "material": "pla_orange",
+        "massG": 130,
+        "unitPriceToman": 260000,
+        "powerMa": 0,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "arm_link_180",
+        "modelCode": "ARM-LNK-180"
+      },
+      {
+        "id": "arm-servo-elbow",
+        "name": "سروو آرنج (محور ۳)",
+        "type": "servo_motor",
+        "category": "drive",
+        "position": [
+          0,
+          2.38,
+          0.3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 41,
+          "height": 42,
+          "depth": 20
+        },
+        "material": "anodized_dark",
+        "massG": 55,
+        "unitPriceToman": 320000,
+        "powerMa": 350,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "mg996r_servo",
+        "modelCode": "TOWERPRO-MG996R"
+      },
+      {
+        "id": "arm-link-2",
+        "name": "ساعد بالایی",
+        "type": "arm_link",
+        "category": "drive",
+        "position": [
+          0,
+          2.48,
+          0.32
+        ],
+        "rotation": [
+          75,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 34,
+          "height": 155,
+          "depth": 30
+        },
+        "material": "titanium",
+        "massG": 130,
+        "unitPriceToman": 260000,
+        "powerMa": 0,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "arm_link_180",
+        "modelCode": "ARM-LNK-180"
+      },
+      {
+        "id": "arm-gripper",
+        "name": "گریپر دو‌انگشتی",
+        "type": "gripper",
+        "category": "drive",
+        "position": [
+          0,
+          2.66,
+          1.82
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 92,
+          "height": 52,
+          "depth": 108
+        },
+        "material": "titanium",
+        "massG": 92,
+        "unitPriceToman": 690000,
+        "powerMa": 220,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "gripper_parallel_std",
+        "modelCode": "GRP-PAR-92"
+      },
+      {
+        "id": "arm-ctrl",
+        "name": "برد کنترلر بازو",
+        "type": "controller_pcb",
+        "category": "electronics",
+        "position": [
+          0,
+          0.18,
+          -0.78
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 85,
+          "height": 17,
+          "depth": 56
+        },
+        "material": "pcb_green",
+        "massG": 46,
+        "unitPriceToman": 5900000,
+        "powerMa": 1400,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "rpi5_8gb",
+        "modelCode": "RPI5-MODEL-B-8G"
+      }
+    ]
+  },
+  {
+    "id": "proj-quadcopter",
+    "name": "پهپاد کوادکوپتر X-Frame",
+    "category": "drone",
+    "description": "فریم کوادکوپتر مسابقه‌ای و نقشه‌برداری با ساختار X و توزیع وزن متقارن.",
+    "createdAt": "2026-12-25T17:18:02.893Z",
+    "updatedAt": "2026-12-25T17:16:02.891Z",
+    "customBom": [],
+    "parts": [
+      {
+        "id": "drone-center",
+        "name": "صفحه مرکزی فریم",
+        "type": "chassis_plate",
+        "category": "chassis",
+        "position": [
+          0,
+          0.64,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 120,
+          "height": 8,
+          "depth": 150
+        },
+        "material": "carbon_fiber",
+        "massG": 110,
+        "unitPriceToman": 480000,
+        "powerMa": 0,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "rover_plate_220x300",
+        "modelCode": "ALU-DECK-220x300"
+      },
+      {
+        "id": "drone-arm-1",
+        "name": "بازوی مورب ۱",
+        "type": "extrusion_rail",
+        "category": "chassis",
+        "position": [
+          0,
+          0.52,
+          0
+        ],
+        "rotation": [
+          0,
+          45,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 22,
+          "height": 12,
+          "depth": 360
+        },
+        "material": "carbon_fiber",
+        "massG": 65,
+        "unitPriceToman": 165000,
+        "powerMa": 0,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "alu_2020_240",
+        "modelCode": "V-SLOT-2020-240"
+      },
+      {
+        "id": "drone-arm-2",
+        "name": "بازوی مورب ۲",
+        "type": "extrusion_rail",
+        "category": "chassis",
+        "position": [
+          0,
+          0.52,
+          0
+        ],
+        "rotation": [
+          0,
+          -45,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 22,
+          "height": 12,
+          "depth": 360
+        },
+        "material": "carbon_fiber",
+        "massG": 65,
+        "unitPriceToman": 165000,
+        "powerMa": 0,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "alu_2020_240",
+        "modelCode": "V-SLOT-2020-240"
+      },
+      {
+        "id": "drone-m1",
+        "name": "موتور جلو چپ",
+        "type": "brushless_motor",
+        "category": "drive",
+        "position": [
+          -1.22,
+          0.64,
+          1.22
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 170,
+          "height": 42,
+          "depth": 170
+        },
+        "material": "anodized_dark",
+        "color": "#e86a24",
+        "massG": 52,
+        "unitPriceToman": 780000,
+        "powerMa": 2800,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "bldc_2212_10in",
+        "modelCode": "A2212-920KV-1045"
+      },
+      {
+        "id": "drone-m2",
+        "name": "موتور جلو راست",
+        "type": "brushless_motor",
+        "category": "drive",
+        "position": [
+          1.22,
+          0.64,
+          1.22
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 170,
+          "height": 42,
+          "depth": 170
+        },
+        "material": "anodized_dark",
+        "color": "#e86a24",
+        "massG": 52,
+        "unitPriceToman": 780000,
+        "powerMa": 2800,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "bldc_2212_10in",
+        "modelCode": "A2212-920KV-1045"
+      },
+      {
+        "id": "drone-m3",
+        "name": "موتور عقب چپ",
+        "type": "brushless_motor",
+        "category": "drive",
+        "position": [
+          -1.22,
+          0.64,
+          -1.22
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 170,
+          "height": 42,
+          "depth": 170
+        },
+        "material": "anodized_dark",
+        "color": "#e86a24",
+        "massG": 52,
+        "unitPriceToman": 780000,
+        "powerMa": 2800,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "bldc_2212_10in",
+        "modelCode": "A2212-920KV-1045"
+      },
+      {
+        "id": "drone-m4",
+        "name": "موتور عقب راست",
+        "type": "brushless_motor",
+        "category": "drive",
+        "position": [
+          1.22,
+          0.64,
+          -1.22
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 170,
+          "height": 42,
+          "depth": 170
+        },
+        "material": "anodized_dark",
+        "color": "#e86a24",
+        "massG": 52,
+        "unitPriceToman": 780000,
+        "powerMa": 2800,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "bldc_2212_10in",
+        "modelCode": "A2212-920KV-1045"
+      },
+      {
+        "id": "drone-fc",
+        "name": "برد کنترل پرواز",
+        "type": "controller_pcb",
+        "category": "electronics",
+        "position": [
+          0,
+          0.72,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 85,
+          "height": 17,
+          "depth": 56
+        },
+        "material": "pcb_green",
+        "massG": 46,
+        "unitPriceToman": 5900000,
+        "powerMa": 1400,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "rpi5_8gb",
+        "modelCode": "RPI5-MODEL-B-8G"
+      },
+      {
+        "id": "drone-bat",
+        "name": "باتری پرواز 3S",
+        "type": "lipo_battery",
+        "category": "electronics",
+        "position": [
+          0,
+          0.24,
+          0
+        ],
+        "rotation": [
+          0,
+          90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 138,
+          "height": 37,
+          "depth": 44
+        },
+        "material": "abs_slate",
+        "color": "#2563eb",
+        "massG": 365,
+        "unitPriceToman": 2150000,
+        "powerMa": 0,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "lipo_3s_5200",
+        "modelCode": "LIPO-3S-5200-35C"
+      },
+      {
+        "id": "drone-cam",
+        "name": "دوربین ناوبری جلو",
+        "type": "camera_module",
+        "category": "sensor",
+        "position": [
+          0,
+          0.72,
+          0.68
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 25,
+          "height": 24,
+          "depth": 12
+        },
+        "material": "pcb_green",
+        "massG": 6,
+        "unitPriceToman": 1450000,
+        "powerMa": 200,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "rpi_cam_v3",
+        "modelCode": "RPI-CAM-V3-12MP"
+      },
+      {
+        "id": "drone-leg-fl",
+        "name": "پایه فرود جلو چپ",
+        "type": "hex_standoff",
+        "category": "chassis",
+        "position": [
+          -0.46,
+          0,
+          0.56
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 10,
+          "height": 64,
+          "depth": 10
+        },
+        "material": "brass",
+        "massG": 16,
+        "unitPriceToman": 28000,
+        "powerMa": 0,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "standoff_m3_60",
+        "modelCode": "SO-BR-M3x60"
+      },
+      {
+        "id": "drone-leg-fr",
+        "name": "پایه فرود جلو راست",
+        "type": "hex_standoff",
+        "category": "chassis",
+        "position": [
+          0.46,
+          0,
+          0.56
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 10,
+          "height": 64,
+          "depth": 10
+        },
+        "material": "brass",
+        "massG": 16,
+        "unitPriceToman": 28000,
+        "powerMa": 0,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "standoff_m3_60",
+        "modelCode": "SO-BR-M3x60"
+      },
+      {
+        "id": "drone-leg-bl",
+        "name": "پایه فرود عقب چپ",
+        "type": "hex_standoff",
+        "category": "chassis",
+        "position": [
+          -0.46,
+          0,
+          -0.56
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 10,
+          "height": 64,
+          "depth": 10
+        },
+        "material": "brass",
+        "massG": 16,
+        "unitPriceToman": 28000,
+        "powerMa": 0,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "standoff_m3_60",
+        "modelCode": "SO-BR-M3x60"
+      },
+      {
+        "id": "drone-leg-br",
+        "name": "پایه فرود عقب راست",
+        "type": "hex_standoff",
+        "category": "chassis",
+        "position": [
+          0.46,
+          0,
+          -0.56
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "dimensionsMm": {
+          "width": 10,
+          "height": 64,
+          "depth": 10
+        },
+        "material": "brass",
+        "massG": 16,
+        "unitPriceToman": 28000,
+        "powerMa": 0,
+        "notes": "",
+        "visible": true,
+        "locked": false,
+        "sku": "standoff_m3_60",
+        "modelCode": "SO-BR-M3x60"
+      }
+    ]
+  }
+]

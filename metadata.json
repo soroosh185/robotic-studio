@@ -1,0 +1,6 @@
+{
+  "name": "استودیوی طراحی رباتیک رازی",
+  "description": "محیط حرفه‌ای طراحی بدنه، قطعات و مدل‌سازی سه‌بعدی رباتیک با پشتیبانی از MySQL، خروجی و ورودی مدل‌های سه‌بعدی و ساخت پرامپت و وارد کردن طرح‌های JSON هوش مصنوعی.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,26 @@
+Options -Indexes
+
+# Block direct HTTP access to internal config, library, and seed files
+<FilesMatch "^(config|db|security|sql_export)\.php$|\.json$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Preserve Authorization header on PHP-FPM / CGI shared hosts (cPanel/DirectAdmin)
+  RewriteCond %{HTTP:Authorization} .
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+  # Deny direct access to data directory
+  RewriteRule ^data(/|$) - [F,L]
+
+  # Route all API endpoints through index.php
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(.*)$ index.php?route=$1 [QSA,L]
+</IfModule>
