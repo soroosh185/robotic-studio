@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Razi Robotic Studio">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Robotic Studio">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#090D12" />
@@ -162,10 +162,10 @@
     <g>
       <!-- Status tag -->
       <circle class="blink" cx="1126" cy="78" r="4.5" fill="#F97316" />
-      <text x="1112" y="83" text-anchor="end" class="mono" font-size="13" fill="#FB923C">RAZI ROBOTIC STUDIO</text>
+      <text x="1112" y="83" text-anchor="end" class="mono" font-size="13" fill="#FB923C">ROBOTIC STUDIO · 3D CAD</text>
 
       <!-- Main Title -->
-      <text x="1130" y="156" text-anchor="start" direction="rtl" class="title" font-size="60">رازی رباتیک</text>
+      <text x="1130" y="154" text-anchor="start" direction="rtl" class="title" font-size="54">استودیوی رباتیک</text>
 
       <!-- Short natural tagline -->
       <text x="1130" y="202" text-anchor="start" direction="rtl" class="subtitle" font-size="21">رباتت رو قبل از خرید قطعه و برش، مستقیم توی مرورگر ببند و تست کن</text>

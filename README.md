@@ -1,15 +1,13 @@
 <div align="center">
-  <img src="docs/assets/hero-banner.svg" alt="رازی رباتیک — استودیوی طراحی سه‌بعدی ربات" width="100%" />
+  <img src="docs/assets/hero-banner.svg" alt="استودیوی طراحی سه‌بعدی ربات" width="100%" />
 
   <br />
 
   <p>
-    <a href="https://razirobotic.ir/ert">
-      <img src="https://img.shields.io/badge/Live_App-razirobotic.ir%2Fert-F97316?style=flat-square&logo=googlechrome&logoColor=white" alt="باز کردن نسخه زنده" />
-    </a>
+    <img src="https://img.shields.io/badge/3D_CAD-Web_Studio-F97316?style=flat-square&logo=threedotjs&logoColor=white" alt="استودیوی سه‌بعدی تحت وب" />
     <img src="https://img.shields.io/badge/React-19-111822?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19" />
-    <img src="https://img.shields.io/badge/Three.js-WebGL-111822?style=flat-square&logo=threedotjs&logoColor=white" alt="Three.js" />
     <img src="https://img.shields.io/badge/TypeScript-5+-111822?style=flat-square&logo=typescript&logoColor=3178C6" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/Tailwind-v4-111822?style=flat-square&logo=tailwindcss&logoColor=38BDF8" alt="Tailwind CSS" />
     <img src="https://img.shields.io/badge/Backend-PHP_8.1%2B_%7C_Node.js-111822?style=flat-square&logo=mysql&logoColor=F97316" alt="Dual Backend" />
   </p>
 </div>
@@ -18,7 +16,7 @@
 
 <br />
 
-قبل از اینکه بری سراغ سفارش قطعه، برش لیزر یا پرینت سه‌بعدی، معمولاً همه‌چیز روی کاغذ خوبه تا وقتی که باتری جا نمی‌شه یا وزن می‌افته یه طرف. **رازی رباتیک** رو ساختم تا همون اول توی مرورگر ربات رو با ابعاد واقعی ببندی، وزن و مرکز ثقل رو چک کنی و لیست قطعاتت رو همزمان دربیاری.
+قبل از اینکه بری سراغ سفارش قطعه، برش لیزر یا پرینت سه‌بعدی، معمولاً همه‌چیز روی کاغذ خوبه تا وقتی که باتری جا نمی‌شه یا وزن می‌افته یه طرف. این **استودیوی رباتیک** رو ساختم تا همون اول توی مرورگر ربات رو با ابعاد واقعی ببندی، وزن و مرکز ثقل رو چک کنی و لیست قطعاتت رو همزمان دربیاری.
 
 همه‌چیز فارسی و راست‌به‌چپه، بدون نیاز به نصب نرم‌افزار سنگین کار می‌کنه و هم روی سرور **Node.js** بالا میاد هم روی **هاست اشتراکی معمولی (PHP و MySQL)**.
 
@@ -27,7 +25,7 @@
 <br />
 
 <div align="center">
-  <img src="docs/assets/studio-demo.gif" alt="نمای سه‌بعدی زنده راور چهارچرخ داخل استودیوی رازی رباتیک" width="96%" />
+  <img src="docs/assets/studio-demo.gif" alt="نمای سه‌بعدی زنده راور چهارچرخ داخل استودیوی رباتیک" width="96%" />
   <br />
   <sub>چرخش زنده ربات کاوشگر ۴WD داخل محیط اصلی — بدون هیچ رندر از پیش ساخته‌شده</sub>
 </div>
@@ -70,7 +68,7 @@
       <sub>پنجره ساخت پرامپت و تبدیل مستقیم <code>JSON</code> به مدل سه‌بعدی</sub>
     </td>
     <td width="33%" align="center" valign="top">
-      <img src="docs/screenshots/mobile-studio.png" alt="نمای موبایل رازی رباتیک" width="100%" />
+      <img src="docs/screenshots/mobile-studio.png" alt="نمای موبایل استودیوی رباتیک" width="100%" />
       <br />
       <sub>نسخه موبایل با نوار ابزار پایینی</sub>
     </td>
@@ -109,8 +107,8 @@
 ### روی هاست اشتراکی معمولی (cPanel / DirectAdmin + PHP 8.1)
 
 ```bash
-git clone https://github.com/<USERNAME>/razi-robotic-studio.git
-cd razi-robotic-studio
+git clone https://github.com/<USERNAME>/robotic-studio.git
+cd robotic-studio
 
 npm install --legacy-peer-deps
 npm run build:ert
@@ -147,7 +145,7 @@ NODE_ENV=production PORT=3000 npx tsx server.ts
 <div dir="ltr">
 
 ```text
-razi-robotic-studio/
+robotic-studio/
 ├── database/schema.sql       # اسکیمای مرجع MySQL
 ├── docs/
 │   ├── assets/               # بنر متحرک، جداکننده، فلو و دمو GIF
@@ -202,7 +200,7 @@ npx --yes tsx --test \
 
 <div align="center">
   <sub>
-    نسخه زنده: <a href="https://razirobotic.ir/ert"><b>razirobotic.ir/ert</b></a>
+    <b>robotic-studio</b>
     &nbsp;·&nbsp;
     React 19 · Three.js · TypeScript · Tailwind v4 · MySQL · PHP 8.1+
   </sub>
